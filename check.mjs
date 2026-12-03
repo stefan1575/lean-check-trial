@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 
 const steps = [
   ["install", "npm ci --no-audit --no-fund"],
-  ["no suppressions", `git grep -nE "(eslint|oxlint)-disable|@ts-(ignore|nocheck|expect-error)" -- src`, { failsWhenFound: true }],
+  ["no suppressions", `git grep --untracked -nE "(eslint|oxlint)-disable|@ts-(ignore|nocheck|expect-error)" -- src`, { failsWhenFound: true }],
   ["types", "npx tsc -b"],
   ["lint", "npx oxlint --type-aware --deny-warnings src"],
   ["tests", "npx vitest run"],
