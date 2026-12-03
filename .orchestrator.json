@@ -1,0 +1,4 @@
+{
+  "check": "node check.mjs",
+  "show": "none"
+}
